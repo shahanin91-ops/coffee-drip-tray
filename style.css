@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  --bg: #110f0e;
+  --panel: #1a1715;
+  --ink: #f5eee7;
+  --muted: #bcada0;
+  --line: #453a32;
+  --copper: #efa97d;
+  font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+.masthead, main { width: min(100% - 96px, 1440px); margin-inline: auto; }
+.masthead { height: 75px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.wordmark { font-weight: 650; letter-spacing: -.025em; }
+.nav-link { color: var(--muted); font-size: .9rem; }
+.nav-link:hover { color: var(--ink); }
+.hero { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr); align-items: center; gap: clamp(24px, 4vw, 74px); padding: clamp(42px, 7vw, 105px) 0; }
+.eyebrow { color: var(--copper); margin: 0 0 19px; font-size: .75rem; font-weight: 650; text-transform: uppercase; letter-spacing: .16em; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.065em; margin: 0; }
+h1 { font-size: clamp(4.35rem, 7.8vw, 9.2rem); line-height: .87; }
+h1 span { color: var(--copper); }
+h2 { font-size: clamp(2.8rem, 5vw, 5.3rem); line-height: .98; }
+.description { max-width: 32ch; color: var(--muted); font-size: 1.05rem; line-height: 1.65; margin: 28px 0 38px; }
+.specs { display: flex; flex-wrap: wrap; gap: 20px 34px; margin: 0; padding-top: 21px; border-top: 1px solid var(--line); }
+.specs dt { color: var(--muted); font-size: .78rem; margin-bottom: 6px; }
+.specs dd { margin: 0; font-size: .96rem; font-weight: 600; white-space: nowrap; }
+.specs small { font-size: .85em; }
+.viewer { background: radial-gradient(ellipse at 48% 43%, #33251e, var(--panel) 62%); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; min-width: 0; }
+.viewer-heading, .viewer-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 22px; }
+.viewer-heading { font-size: .85rem; }
+#view-label { color: var(--copper); }
+.viewport { position: relative; height: clamp(340px, 36vw, 620px); outline-offset: -3px !important; }
+.viewport:focus-visible { z-index: 1; }
+.viewport img, #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.viewport img { object-fit: contain; mix-blend-mode: normal; opacity: .8; }
+.viewport.is-live img { visibility: hidden; }
+#scene canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+#scene canvas:active { cursor: grabbing; }
+.viewer-footer { border-top: 1px solid var(--line); background: #1a1614; flex-wrap: wrap; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.controls button, .reset { color: var(--muted); background: transparent; padding: 8px 11px; border-radius: 6px; border: 1px solid transparent; font-size: .85rem; min-height: 40px; }
+.controls button:enabled, .reset:enabled { cursor: pointer; }
+.controls button[aria-pressed=true] { border-color: #78543e; background: #37271e; color: #ffe1ca; }
+.controls button:hover:enabled, .reset:hover:enabled { color: var(--ink); border-color: var(--line); }
+.viewer-tip { margin: 0; background: #1a1614; padding: 0 22px 14px; color: var(--muted); line-height: 1.4; font-size: .78rem; }
+.construction { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr); gap: clamp(24px, 4vw, 74px); border-top: 1px solid var(--line); padding: 65px 0 95px; }
+.features { margin: 0; }
+.features div { padding: 20px 0; border-top: 1px solid var(--line); }
+.features dt { font-weight: 650; margin-bottom: 6px; }
+.features dd { margin: 0; color: var(--muted); line-height: 1.6; max-width: 63ch; }
+@media (max-width: 970px) { .masthead, main { width: calc(100% - 48px); } h1 { font-size: clamp(3.2rem, 8vw, 6rem); } }
+@media (max-width: 720px) {
+  .masthead, main { width: calc(100% - 36px); }
+  .masthead { height: 60px; }
+  .hero, .construction { grid-template-columns: 1fr; gap: 30px; padding-block: 36px; }
+  h1 { font-size: clamp(3.7rem, 12vw, 5.7rem); }
+  .description { margin: 19px 0 22px; }
+  .viewport { height: clamp(245px, 65vw, 420px); }
+  .viewer-heading, .viewer-footer { padding: 11px; }
+  .viewer-tip { padding-inline: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

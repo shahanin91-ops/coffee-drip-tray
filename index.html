@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="Интерактивная презентация каплесборника со съёмной решёткой и скрытым крепежом.">
+  <title>Каплесборник — интерактивная презентация</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#overview">Каплесборник</a>
+    <a class="nav-link" href="#construction">Конструкция</a>
+  </header>
+  <main>
+    <section class="hero" id="overview">
+      <div class="intro">
+        <p class="eyebrow">Интерактивная презентация</p>
+        <h1>Поддон<br>для кофе<span>.</span></h1>
+        <p class="description">Продольная решётка, плоское основание и скрытое крепление к столу.</p>
+        <dl class="specs">
+          <div><dt>Габариты</dt><dd>170 × 85 × 15 <small>мм</small></dd></div>
+          <div><dt>Материал</dt><dd>PETG</dd></div>
+        </dl>
+      </div>
+      <div class="viewer">
+        <div class="viewer-heading"><span>3D-модель</span><span id="view-label">В сборе</span></div>
+        <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Интерактивная 3D-модель. Стрелки вращают, плюс и минус приближают.">
+          <img id="fallback" src="./model-preview.png" alt="Поддон со съёмной продольной решёткой">
+          <div id="scene"></div>
+        </div>
+        <div class="viewer-footer">
+          <div class="controls" role="group" aria-label="Режим просмотра">
+            <button type="button" data-view="assembled" aria-pressed="true" disabled>В сборе</button>
+            <button type="button" data-view="exploded" aria-pressed="false" disabled>Разборка</button>
+            <button type="button" data-view="underside" aria-pressed="false" disabled>Снизу</button>
+          </div>
+          <button type="button" class="reset" id="reset" disabled aria-label="Вернуть исходный ракурс" title="Вернуть исходный ракурс">Сбросить вид</button>
+        </div>
+        <p class="viewer-tip" id="tip" aria-live="polite">Загружается 3D-модель…</p>
+      </div>
+    </section>
+    <section class="construction" id="construction">
+      <div><p class="eyebrow">Конструкция</p><h2>Как устроен<br>поддон</h2></div>
+      <dl class="features">
+        <div><dt>Съёмная решётка</dt><dd>Длинные прорези пропускают капли в чашу. Решётку можно поднять за одну из прорезей.</dd></div>
+        <div><dt>Кольцевые опоры</dt><dd>Два круглых бортика поддерживают решётку. Внутренний диаметр каждого углубления — 29,1 мм.</dd></div>
+        <div><dt>Скрытое крепление</dt><dd>Две площадки входят в выемки снизу. Гайки-барашки скрыты под решёткой. Для герметизации предусмотрены уплотнительные шайбы.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>
