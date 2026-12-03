@@ -34,26 +34,26 @@ function makeHardware() {
   }
   const thread = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(helix), 220, .16, 5);
   const collar = new THREE.Shape();
-  collar.absarc(0, 0, 4.1, 0, Math.PI * 2, false);
+  for (let i = 0; i < 6; i++) {
+    const angle = i * Math.PI / 3;
+    const x = Math.cos(angle) * 4.04;
+    const y = Math.sin(angle) * 4.04;
+    if (i === 0) collar.moveTo(x, y);
+    else collar.lineTo(x, y);
+  }
+  collar.closePath();
   const bore = new THREE.Path();
-  bore.absarc(0, 0, 2.1, 0, Math.PI * 2, true);
+  bore.absarc(0, 0, 2.08, 0, Math.PI * 2, true);
   collar.holes.push(bore);
-  const hub = new THREE.ExtrudeGeometry(collar, { depth: 3, bevelEnabled: false, curveSegments: 16 });
-  hub.rotateX(-Math.PI / 2);
-  const profile = new THREE.Shape();
-  profile.moveTo(3.1, 1);
-  profile.lineTo(3.2, 4.8);
-  profile.quadraticCurveTo(5, 5, 6.5, 7.7);
-  profile.quadraticCurveTo(8.7, 10, 9.6, 7.4);
-  profile.quadraticCurveTo(8.2, 3.1, 3.1, 1);
-  const wing = new THREE.ExtrudeGeometry(profile, {
-    depth: 1.45, bevelEnabled: true, bevelSize: .22, bevelThickness: .18, bevelSegments: 2,
+  const hub = new THREE.ExtrudeGeometry(collar, {
+    depth: 2.8, bevelEnabled: true, bevelSize: .15, bevelThickness: .18, bevelSegments: 2,
   });
-  wing.translate(0, 0, -.725);
+  hub.rotateX(-Math.PI / 2);
+  hub.translate(0, .18, 0);
   const seal = new THREE.RingGeometry(2.05, 4.6, 32);
   seal.rotateX(-Math.PI / 2);
 
-  return [-66, 66].map(x => {
+  return [[-72.5, 30], [72.5, -30]].map(([x, z]) => {
     const bolt = new THREE.Group();
     const head = new THREE.Mesh(hex, steel);
     const shank = new THREE.Mesh(shaft, steel);
@@ -61,11 +61,9 @@ function makeHardware() {
     shank.position.y = 6.8;
     bolt.add(head, shank, new THREE.Mesh(thread, steel));
     const nut = new THREE.Group();
-    const secondWing = new THREE.Mesh(wing, steel);
-    secondWing.rotation.y = Math.PI;
-    nut.add(new THREE.Mesh(hub, steel), new THREE.Mesh(wing, steel), secondWing);
+    nut.add(new THREE.Mesh(hub, steel));
     const washer = new THREE.Mesh(seal, rubber);
-    for (const component of [bolt, nut, washer]) component.position.x = x;
+    for (const component of [bolt, nut, washer]) component.position.set(x, 0, z);
     return { bolt, nut, washer };
   });
 }
@@ -118,7 +116,7 @@ try {
   new ResizeObserver(resize).observe(viewport);
   resize();
 
-  const { scene: model } = await new GLTFLoader().loadAsync('./drip-tray.glb?v=side-mount');
+  const { scene: model } = await new GLTFLoader().loadAsync('./drip-tray.glb?v=corner-nut');
   const assembly = new THREE.Group();
   assembly.scale.setScalar(1000);
   assembly.add(model);
@@ -234,8 +232,8 @@ try {
     if (mounting) {
       const next = t < 2 ? 'Болты вставляются снизу в площадки.'
         : t < 3.15 ? 'Площадки и болты входят в выемки поддона.'
-        : t < 4.6 ? 'На болты сверху надеваются уплотнительные шайбы и барашки.'
-        : t < 5.85 ? 'Барашки накручиваются и прижимают шайбы.'
+        : t < 4.6 ? 'На болты сверху надеваются уплотнительные шайбы и гайки M4.'
+        : t < 5.85 ? 'Гайки M4 накручиваются и прижимают шайбы.'
         : 'Крепёж установлен. Нажми «Монтаж крепежа», чтобы повторить.';
       if (stage !== next) {
         stage = next;
