@@ -53,7 +53,7 @@ function makeHardware() {
   const seal = new THREE.RingGeometry(2.05, 4.6, 32);
   seal.rotateX(-Math.PI / 2);
 
-  return [-40, 40].map(x => {
+  return [-66, 66].map(x => {
     const bolt = new THREE.Group();
     const head = new THREE.Mesh(hex, steel);
     const shank = new THREE.Mesh(shaft, steel);
@@ -118,7 +118,7 @@ try {
   new ResizeObserver(resize).observe(viewport);
   resize();
 
-  const { scene: model } = await new GLTFLoader().loadAsync('./drip-tray.glb');
+  const { scene: model } = await new GLTFLoader().loadAsync('./drip-tray.glb?v=side-mount');
   const assembly = new THREE.Group();
   assembly.scale.setScalar(1000);
   assembly.add(model);
