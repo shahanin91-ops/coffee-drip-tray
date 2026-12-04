@@ -14,6 +14,69 @@ const labels = { assembled: 'В сборе', exploded: 'Разборка', under
 const initial = new THREE.Vector3(170, 140, 180);
 const interactionTip = 'Перетащи, чтобы повернуть · Колесо или щипок для приближения';
 
+function makePeiFinish(base) {
+  const size = 256;
+  const data = new Uint8Array(size * size);
+  let seed = 8093;
+  const random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = 0; i < data.length; i++) {
+    data[i] = 100 + Math.round(55 * random());
+  }
+  for (let i = 0; i < 5100; i++) {
+    const x = Math.floor(random() * size);
+    const y = Math.floor(random() * size);
+    const height = 37 + 65 * random();
+    const radius = 1 + Math.floor(2.4 * random());
+    for (let dy = -radius; dy <= radius; dy++) {
+      for (let dx = -radius; dx <= radius; dx++) {
+        const influence = Math.max(0, 1 - (dx * dx + dy * dy) / (radius * radius));
+        const offset = ((y + dy + size) % size) * size + (x + dx + size) % size;
+        data[offset] = Math.min(255, data[offset] + Math.round(influence * height));
+      }
+    }
+  }
+  const grain = new THREE.DataTexture(data, size, size, THREE.RedFormat);
+  grain.wrapS = grain.wrapT = THREE.RepeatWrapping;
+  grain.minFilter = THREE.LinearMipmapLinearFilter;
+  grain.magFilter = THREE.LinearFilter;
+  grain.generateMipmaps = true;
+  grain.needsUpdate = true;
+
+  const textured = base.clone();
+  textured.customProgramCacheKey = () => 'pei-on-grate-face';
+  textured.onBeforeCompile = shader => {
+    shader.uniforms.peiGrain = { value: grain };
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vPeiUV;\nvarying float vPeiFace;')
+      .replace('#include <begin_vertex>', `
+        #include <begin_vertex>
+        vPeiUV = position.xy / 31.0;
+        vPeiFace = step(0.90, -normal.z) * step(position.z, 0.06);
+      `);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `
+        #include <common>
+        uniform sampler2D peiGrain;
+        varying vec2 vPeiUV;
+        varying float vPeiFace;
+      `)
+      .replace('#include <color_fragment>', `
+        #include <color_fragment>
+        float grainHeight = texture2D(peiGrain, vPeiUV).r - 0.5;
+        diffuseColor.rgb *= 1.0 + grainHeight * 1.55 * vPeiFace;
+      `)
+      .replace('#include <normal_fragment_maps>', `
+        #include <normal_fragment_maps>
+        vec2 grainSlope = vec2(dFdx(grainHeight), dFdy(grainHeight));
+        normal = normalize(normal - vec3(grainSlope * 1.55 * vPeiFace, 0.0));
+      `);
+  };
+  return textured;
+}
+
 try {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -62,7 +125,7 @@ try {
   new ResizeObserver(resize).observe(viewport);
   resize();
 
-  const { scene: model } = await new GLTFLoader().loadAsync('./drip-tray.glb?v=snug-matte');
+  const { scene: model } = await new GLTFLoader().loadAsync('./drip-tray.glb?v=plain-pei');
   const assembly = new THREE.Group();
   assembly.scale.setScalar(1000);
   assembly.add(model);
@@ -71,12 +134,13 @@ try {
   const finish = new THREE.MeshStandardMaterial({
     color: '#131315', roughness: .88, metalness: 0, envMapIntensity: .35,
   });
+  const peiFinish = makePeiFinish(finish);
   const parts = [];
   model.traverse(object => {
     if (!object.isMesh) return;
     const name = object.name.toLowerCase();
     const kind = name.startsWith('grate') ? 'grate' : 'basin';
-    object.material = finish;
+    object.material = kind === 'grate' ? peiFinish : finish;
     parts.push({ object, kind, z: object.position.z });
   });
   const targets = {

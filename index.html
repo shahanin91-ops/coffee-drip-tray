@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11100f">
-  <meta name="description" content="Интерактивная презентация каплесборника со съёмной решёткой с плотной посадкой.">
+  <meta name="description" content="Интерактивная презентация каплесборника со съёмной решёткой с ровной кромкой.">
   <title>Каплесборник — интерактивная презентация</title>
   <link rel="stylesheet" href="./style.css">
   <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
@@ -28,7 +28,7 @@
       <div class="viewer">
         <div class="viewer-heading"><span>3D-модель</span><span id="view-label">В сборе</span></div>
         <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Интерактивная 3D-модель. Стрелки вращают, плюс и минус приближают.">
-          <img id="fallback" src="./model-preview.png?v=snug-matte" alt="Поддон со съёмной продольной решёткой">
+          <img id="fallback" src="./model-preview.png?v=plain-pei" alt="Поддон со съёмной продольной решёткой">
           <div id="scene"></div>
         </div>
         <div class="viewer-footer">
@@ -45,12 +45,12 @@
     <section class="construction" id="construction">
       <div><p class="eyebrow">Конструкция</p><h2>Как устроен<br>поддон</h2></div>
       <dl class="features">
-        <div><dt>Съёмная решётка</dt><dd>Длинные прорези пропускают капли в чашу. Решётку можно поднять за одну из прорезей.</dd></div>
-        <div><dt>Плотная посадка</dt><dd>Шесть выступов со скосом направляют решётку при установке и удерживают её по краям.</dd></div>
+        <div><dt>Съёмная решётка</dt><dd>Длинные прорези пропускают капли в чашу. Лицевая сторона рассчитана на печать вниз на текстурированной PEI-пластине.</dd></div>
+        <div><dt>Посадка по контуру</dt><dd>Гладкая кромка входит в посадочный проём с зазором 0,15 мм с каждой стороны.</dd></div>
         <div><dt>Цельная чаша</dt><dd>Капли собираются в едином объёме. Решётка опирается на уступ по периметру, а нижние рёбра придают ей жёсткость.</dd></div>
       </dl>
     </section>
   </main>
-  <script type="module" src="./viewer.js?v=snug-matte"></script>
+  <script type="module" src="./viewer.js?v=plain-pei"></script>
 </body>
 </html>
